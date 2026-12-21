@@ -23,9 +23,14 @@
   "types": "./build/esm/index.d.ts",
   "exports": {
     ".": {
-      "types": "./build/esm/index.d.ts",
-      "import": "./build/esm/index.js",
-      "require": "./build/cjs/index.js"
+      "import": {
+        "types": "./build/esm/index.d.ts",
+        "default": "./build/esm/index.js"
+      },
+      "require": {
+        "types": "./build/cjs/index.d.ts",
+        "default": "./build/cjs/index.js"
+      }
     }
   },
   "sideEffects": false,
