@@ -1,6 +1,9 @@
 import { CLOSE_PARENS, OPEN_PARENS } from '../constants.ts';
 import type { Node } from '../types.ts';
 
+const CLOSE_PARENS_CODE = CLOSE_PARENS.charCodeAt(0);
+const OPEN_PARENS_CODE = OPEN_PARENS.charCodeAt(0);
+
 /**
  * Creates a new {@link Node} by deserializing given string.
  *
@@ -16,7 +19,7 @@ export function deserialize(serialized: string): Node {
     return root;
   }
 
-  if (serialized[0] !== OPEN_PARENS) {
+  if (serialized.charCodeAt(0) !== OPEN_PARENS_CODE) {
     throw new Error(`Syntax error: missing "${OPEN_PARENS}" at the start`);
   }
 
@@ -24,9 +27,9 @@ export function deserialize(serialized: string): Node {
   let node = root;
 
   for (let i = 1; i < serialized.length; ++i) {
-    const character = serialized[i];
+    const code = serialized.charCodeAt(i);
 
-    if (character === CLOSE_PARENS) {
+    if (code === CLOSE_PARENS_CODE) {
       const parent = stack.pop();
 
       if (parent) {
@@ -36,14 +39,14 @@ export function deserialize(serialized: string): Node {
       } else {
         throw new Error(`Syntax error: misplaced "${CLOSE_PARENS}"`);
       }
-    } else if (character === OPEN_PARENS) {
+    } else if (code === OPEN_PARENS_CODE) {
       throw new Error(`Syntax error: misplaced "${OPEN_PARENS}"`);
-    } else if (serialized[i + 1] === OPEN_PARENS) {
+    } else if (serialized.charCodeAt(i + 1) === OPEN_PARENS_CODE) {
       stack.push(node);
-      node = getOrCreateChild(node, character);
+      node = getOrCreateChild(node, serialized[i]);
       ++i;
     } else {
-      node[character] = { wordEnd: true };
+      node[serialized[i]] = { wordEnd: true };
     }
   }
 
