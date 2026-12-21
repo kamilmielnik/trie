@@ -3,6 +3,7 @@ import { existsSync, statSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { path7za } from '7zip-bin';
 import { Bench } from 'tinybench';
@@ -58,7 +59,7 @@ const downloadTo = async (url: string, destPath: string): Promise<void> => {
 };
 
 const ensureTextDictionary = async (url: string, fileName: string): Promise<string> => {
-  const path = new URL(fileName, DICT_DIR).pathname;
+  const path = fileURLToPath(new URL(fileName, DICT_DIR));
   if (!existsSync(path)) {
     console.log(`  Downloading ${url}...`);
     await downloadTo(url, path);
@@ -469,12 +470,12 @@ const main = async () => {
   const slowOps = ['fromArray', 'toArray', 'serialize', 'deserialize'];
 
   console.log('Rendering charts...');
-  const chartsDirPath = new URL('.', CHARTS_DIR).pathname;
+  const chartsDirPath = fileURLToPath(CHARTS_DIR);
   await mkdir(chartsDirPath, { recursive: true });
   const fastSvg = renderChart(fastOps, dictionaries, fastResults);
   const slowSvg = renderChart(slowOps, dictionaries, slowResults);
-  await writeFile(new URL('fast.svg', CHARTS_DIR).pathname, fastSvg);
-  await writeFile(new URL('slow.svg', CHARTS_DIR).pathname, slowSvg);
+  await writeFile(fileURLToPath(new URL('fast.svg', CHARTS_DIR)), fastSvg);
+  await writeFile(fileURLToPath(new URL('slow.svg', CHARTS_DIR)), slowSvg);
 
   const fastBlock = '![Fast operations chart](bench/charts/fast.svg)';
   const slowBlock = '![Slow operations chart](bench/charts/slow.svg)';
