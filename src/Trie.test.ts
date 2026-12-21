@@ -202,9 +202,9 @@ describe('Trie', () => {
   });
 
   it('Converts to a sorted array', () => {
-    const trie = new Trie(trieJson);
+    const trie = Trie.fromArray([...words].reverse());
     const expected = ['a', 'ab', 'abc', 'abcd', 'abce', 'ac', 'ace'];
-    expect(trie.toArray().map(({ prefix }) => prefix)).toEqual(expected);
+    expect(trie.toArray({ sort: true }).map(({ prefix }) => prefix)).toEqual(expected);
   });
 
   it('Converts to a sorted, words-only array', () => {
