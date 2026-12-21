@@ -1,14 +1,18 @@
 <div align="center">
 <h1>@kamilmielnik/trie</h1>
 
-<img src="https://img.shields.io/github/package-json/v/kamilmielnik/trie" alt="Version" />
-<img src="https://img.shields.io/npm/l/@kamilmielnik/trie" alt="License" />
-<img src="https://img.shields.io/badge/bun-%3E=1.5-brightgreen.svg" alt="Bun" />
-<img src="https://img.shields.io/node/v/@kamilmielnik/trie" alt="Node version" />
+<p>
+  <img src="https://img.shields.io/github/package-json/v/kamilmielnik/trie" alt="Version" />
+  <img src="https://img.shields.io/npm/l/@kamilmielnik/trie" alt="License" />
+  <img src="https://img.shields.io/badge/bun-%3E=1.5-brightgreen.svg" alt="Bun" />
+  <img src="https://img.shields.io/node/v/@kamilmielnik/trie" alt="Node version" />
+</p>
 
-<img src="https://github.com/kamilmielnik/trie/workflows/Test/badge.svg" alt="Test" />
-<img src="https://img.shields.io/badge/coverage-100%25-brightgreen.svg" alt="Coverage" />
-<img src="https://github.com/kamilmielnik/trie/actions/workflows/oxfmt.yml/badge.svg" alt="Format" />
+<p>
+  <img src="https://github.com/kamilmielnik/trie/workflows/Test/badge.svg" alt="Test" />
+  <img src="https://img.shields.io/badge/coverage-100%25-brightgreen.svg" alt="Coverage" />
+  <img src="https://github.com/kamilmielnik/trie/actions/workflows/oxfmt.yml/badge.svg" alt="Format" />
+</p>
 </div>
 
 ----
