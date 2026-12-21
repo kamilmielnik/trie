@@ -28,6 +28,7 @@
       "require": "./build/cjs/index.js"
     }
   },
+  "sideEffects": false,
   "license": "MIT",
   "author": {
     "name": "Kamil Mielnik",
