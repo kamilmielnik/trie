@@ -71,7 +71,8 @@
     "release": "np",
     "test": "bun test --coverage",
     "test:debug": "bun --inspect-brk test",
-    "test:watch": "bun test --watch"
+    "test:watch": "bun test --watch",
+    "typecheck:bench": "tsc --project tsconfig.bench.json"
   },
   "devDependencies": {
     "7zip-bin": "^5.2.0",
