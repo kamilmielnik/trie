@@ -9,6 +9,10 @@ const OPEN_PARENS_CODE = OPEN_PARENS.charCodeAt(0);
  *
  * The inverse of {@link serialize}.
  *
+ * Limitations:
+ * - It does not fully validate its input. Given a string that was not returned by {@link serialize},
+ *   it may silently drop words or create {@link Node | Nodes} without words instead of throwing.
+ *
  * @param serialized - String with value returned by {@link serialize}.
  * @returns Instance of a root {@link Node} of deserialized string.
  */

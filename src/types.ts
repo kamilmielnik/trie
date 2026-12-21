@@ -22,7 +22,7 @@ export type TraverseOptions = {
   prefix?: string;
 
   /**
-   * Set to true to visit {@link Node | Nodes} in alphabetical order.
+   * Set to true to visit {@link Node | Nodes} in alphabetical order, as defined by {@link nodeKeyComparator}.
    * Defaults to false.
    */
   sort?: boolean;

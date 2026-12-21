@@ -21,6 +21,10 @@ export class Trie {
    *
    * The inverse of {@link Trie.serialize | serialize}.
    *
+   * Limitations:
+   * - It does not fully validate its input. Given a string that was not returned by {@link Trie.serialize | serialize},
+   *   it may silently drop words or create {@link Node | Nodes} without words instead of throwing.
+   *
    * @param serialized - String with serialized data.
    * @returns {@link Trie} representing deserialized data.
    */
@@ -115,6 +119,12 @@ export class Trie {
    * It serializes {@link https://www.wordgamedictionary.com/twl06/download/twl06.txt | 1.9 MB English (US) dictionary} down to 1.4 MB (-30%).
    *
    * It serializes {@link https://www.wordgamedictionary.com/sowpods/download/sowpods.txt | 3 MB English (GB) dictionary} down to 2 MB (-32%).
+   *
+   * Limitations:
+   * - Words containing {@link OPEN_PARENS} or {@link CLOSE_PARENS} are not escaped, so the output cannot be deserialized correctly.
+   * - The empty word is not preserved.
+   * - It is recursive, so it throws a `RangeError` for words long enough to exceed the call stack
+   *   (tens of thousands of characters, depending on the runtime).
    *
    * @returns String with serialized data.
    */

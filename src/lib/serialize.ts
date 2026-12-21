@@ -12,6 +12,12 @@ import type { Node } from '../types.ts';
  *
  * It serializes {@link https://www.wordgamedictionary.com/sowpods/download/sowpods.txt | 3 MB English (GB) dictionary} down to 2 MB (-32%).
  *
+ * Limitations:
+ * - Words containing {@link OPEN_PARENS} or {@link CLOSE_PARENS} are not escaped, so the output cannot be deserialized correctly.
+ * - The empty word is not preserved.
+ * - It is recursive, so it throws a `RangeError` for words long enough to exceed the call stack
+ *   (tens of thousands of characters, depending on the runtime).
+ *
  * @param node - {@link Node} to serialize.
  * @returns String with serialized data.
  */

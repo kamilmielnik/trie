@@ -34,6 +34,7 @@
   - [Load serialized `Node` from a file](#load-serialized-node-from-a-file)
   - [Find all words with given prefix](#find-all-words-with-given-prefix)
 - [Serialization and compression](#serialization-and-compression)
+- [Limitations](#limitations)
 - [Performance](#performance)
 
 # Installation
@@ -186,6 +187,15 @@ It reaches 66.40 [compression ratio](https://en.wikipedia.org/wiki/Data_compress
 | File size ([7z](https://en.wikipedia.org/wiki/7z)) [B] | (-78.54%) 378,418 | (-79.23%) 562,247 | (-86.84%) 5,550,546 |
 | File size (serialized + [7z](https://en.wikipedia.org/wiki/7z)) [B] | (-89.25%) 189,484 | (-89.78%) 276,737 | (-98.49%) 635,085 |
 <!-- COMPRESSION:end -->
+
+# Limitations
+
+Keys of a [`Node`](docs/interfaces/Node.md) are [UTF-16](https://en.wikipedia.org/wiki/UTF-16) code units, not characters. Characters outside of the [Basic Multilingual Plane](https://en.wikipedia.org/wiki/Plane_(Unicode)#Basic_Multilingual_Plane) (e.g. emoji) are made of 2 code units, which means that:
+
+- [`traverse`](docs/functions/traverse.md) and [`toArray`](docs/functions/toArray.md) also visit `Node`s whose prefix ends with half of such a character
+- [`serialize`](docs/functions/serialize.md) returns a string that is not well-formed UTF-16 - words with such characters get corrupted when it is encoded as UTF-8 (e.g. written to a file with `fs.writeFileSync`)
+
+See the API docs of individual functions for their other limitations.
 
 # Performance
 
