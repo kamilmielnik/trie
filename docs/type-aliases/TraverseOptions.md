@@ -30,7 +30,7 @@ Defaults to empty string.
 
 Defined in: [types.ts:28](https://github.com/kamilmielnik/trie/blob/master/src/types.ts#L28)
 
-Set to true to visit [Nodes](../interfaces/Node.md) in alphabetical order.
+Set to true to visit [Nodes](../interfaces/Node.md) in alphabetical order, as defined by [nodeKeyComparator](../functions/nodeKeyComparator.md).
 Defaults to false.
 
 ***

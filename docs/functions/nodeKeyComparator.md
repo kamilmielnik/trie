@@ -8,10 +8,15 @@
 
 > **nodeKeyComparator**(`key1`, `key2`): `number`
 
-Defined in: [lib/nodeKeyComparator.ts:9](https://github.com/kamilmielnik/trie/blob/master/src/lib/nodeKeyComparator.ts#L9)
+Defined in: [lib/nodeKeyComparator.ts:14](https://github.com/kamilmielnik/trie/blob/master/src/lib/nodeKeyComparator.ts#L14)
 
 Comparator that allows sorting [Node](../interfaces/Node.md) keys alphabetically
 with the exception of "wordEnd" which should always come first.
+
+Limitations:
+- Keys are compared with `String.prototype.localeCompare` using the runtime's default locale,
+  so the order may differ between environments, and some distinct keys (e.g. control characters) compare as equal.
+- It is meant for sorting unique keys: it returns -1 when both keys are "wordEnd".
 
 ## Parameters
 
