@@ -70,7 +70,6 @@ const ensureTextDictionary = async (url: string, fileName: string): Promise<stri
 const readWords = async (path: string): Promise<string[]> => {
   const raw = await readFile(path, 'utf8');
   const lines = raw.split(/\r?\n/);
-  if (!raw.endsWith('\n') && lines.length > 0) lines.pop();
   return lines.map((line) => line.trim()).filter((line) => /^\p{L}+$/u.test(line));
 };
 
