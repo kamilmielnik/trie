@@ -296,7 +296,7 @@ const runFast = async (dict: Dictionary, time: number): Promise<Map<string, numb
 
   const results = new Map<string, number>();
   for (const task of bench.tasks) {
-    if (task.result && !task.result.error) {
+    if (task.result.state === 'completed') {
       results.set(task.name, task.result.throughput.mean);
     }
   }
@@ -322,7 +322,7 @@ const runSlow = async (dict: Dictionary, time: number): Promise<Map<string, numb
 
   const results = new Map<string, number>();
   for (const task of bench.tasks) {
-    if (task.result && !task.result.error) {
+    if (task.result.state === 'completed') {
       results.set(task.name, task.result.throughput.mean);
     }
   }
