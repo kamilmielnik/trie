@@ -15,40 +15,24 @@ import type { Node } from '../types.ts';
  * @param node - {@link Node} to serialize.
  * @returns String with serialized data.
  */
-export const serialize = (node: Node): string => {
-  const parts: string[] = [];
-  serializeNode(node, '', parts);
-  return parts.join('');
-};
+export const serialize = (node: Node): string => serializeNode(node, '');
 
-const serializeNode = (node: Node, character: string, parts: string[]): void => {
-  const keys = Object.keys(node);
+const serializeNode = (node: Node, character: string): string => {
+  let serialized = node.wordEnd ? character : '';
+  let hasChildren = false;
 
-  if (node.wordEnd) {
-    parts.push(character);
-  }
-
-  if (hasAnyLetter(keys)) {
-    parts.push(character, OPEN_PARENS);
-
-    for (let index = 0; index < keys.length; ++index) {
-      const key = keys[index];
-
-      if (key.length === 1) {
-        serializeNode(node[key] as Node, key, parts);
-      }
+  for (const key in node) {
+    if (key.length !== 1) {
+      continue;
     }
 
-    parts.push(CLOSE_PARENS);
-  }
-};
-
-const hasAnyLetter = (keys: string[]): boolean => {
-  for (let index = 0; index < keys.length; ++index) {
-    if (keys[index].length === 1) {
-      return true;
+    if (!hasChildren) {
+      serialized += character + OPEN_PARENS;
+      hasChildren = true;
     }
+
+    serialized += serializeNode(node[key] as Node, key);
   }
 
-  return false;
+  return hasChildren ? serialized + CLOSE_PARENS : serialized;
 };
