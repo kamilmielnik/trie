@@ -92,7 +92,7 @@ Manipulate existing instances of [`Node`](docs/interfaces/Node.md) with [functio
 The following example works identically to the object-oriented example above.
 
 ```ts
-import { add, has, hasPrefix, Node, remove, serialize } from '@kamilmielnik/trie';
+import { add, has, hasPrefix, type Node, remove, serialize } from '@kamilmielnik/trie';
 
 const root: Node = {};
 
@@ -118,13 +118,13 @@ serialize(root);        // "(m(a(s(k))))"
 ## Load dictionary from file
 
 ```ts
-import { fromArray, Node } from '@kamilmielnik/trie';
+import { fromArray, type Node } from '@kamilmielnik/trie';
 import fs from 'fs';
 
 const fromFile = (filepath: string): Node => {
   const file = fs.readFileSync(filepath, 'utf-8');
   // Assuming file contains 1 word per line
-  const words = file.split('\n').filter(Boolean);
+  const words = file.split(/\r?\n/).filter(Boolean);
   const node = fromArray(words);
   return node;
 };
@@ -145,7 +145,7 @@ const toFile = (filepath: string, trie: Trie): void => {
 ## Load serialized [`Node`](docs/interfaces/Node.md) from a file
 
 ```ts
-import { deserialize, Node } from '@kamilmielnik/trie';
+import { deserialize, type Node } from '@kamilmielnik/trie';
 import fs from 'fs';
 
 const fromFile = (filepath: string): Node => {
@@ -158,7 +158,7 @@ const fromFile = (filepath: string): Node => {
 ## Find all words with given prefix
 
 ```ts
-import { find, Node, toArray } from '@kamilmielnik/trie';
+import { find, type Node, toArray } from '@kamilmielnik/trie';
 
 const findWordsWithPrefix = (node: Node, prefix: string): string[] => {
   const prefixNode = find(node, prefix) || {};
