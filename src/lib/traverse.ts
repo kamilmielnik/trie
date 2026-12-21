@@ -49,7 +49,14 @@ export const traverse = (
       continue;
     }
 
-    const nextNode = currentNode[key] as Node;
+    const nextNode = currentNode[key] as Node | undefined;
+
+    // The node could have been removed by the callback after its key was read.
+    if (!nextNode) {
+      ++currentKeyIndex;
+      continue;
+    }
+
     const nextPrefix = currentPrefix + key;
 
     if (!options.wordsOnly || nextNode.wordEnd) {

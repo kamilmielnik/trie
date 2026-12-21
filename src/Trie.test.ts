@@ -201,6 +201,23 @@ describe('Trie', () => {
     expect(visitedPrefixes).toEqual(['a', 'ab', 'abc', 'abcd', 'abce']);
   });
 
+  it('Skips nodes removed while traversing', () => {
+    const trie = Trie.fromArray(['ab', 'ac', 'b']);
+    const visitedPrefixes: string[] = [];
+
+    trie.traverse(({ prefix }) => {
+      visitedPrefixes.push(prefix);
+
+      if (prefix === 'ab') {
+        trie.remove('ac');
+        trie.remove('b');
+      }
+    });
+
+    expect(visitedPrefixes).toEqual(['a', 'ab']);
+    expect(trie.has('ab')).toBe(true);
+  });
+
   it('Converts to a sorted array', () => {
     const trie = Trie.fromArray([...words].reverse());
     const expected = ['a', 'ab', 'abc', 'abcd', 'abce', 'ac', 'ace'];
